@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جميع موديلات BMW — All BMW Models</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url("D:\german cars\pic\download (2).jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.95);
+        }
+        .model-row {
+            transition: all 0.18s ease;
+        }
+        .model-row:hover {
+            background: rgba(245, 158, 11, 0.12);
+            padding-right: 1.25rem;
+        }
+        .model-row:hover .model-icon {
+            color: #f59e0b;
+        }
+        .model-row:hover .model-name {
+            color: #fbbf24;
+        }
+        .section-search {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            color: #e2e8f0;
+            transition: border-color 0.2s;
+        }
+        .section-search:focus {
+            outline: none;
+            border-color: #f59e0b;
+        }
+        .section-search::placeholder {
+            color: #64748b;
+        }
+        .category-card {
+            transition: border-color 0.3s;
+        }
+        .category-card.m-section {
+            border-color: rgba(245, 158, 11, 0.35);
+        }
+        .category-card.electric-section {
+            border-color: rgba(59, 130, 246, 0.25);
+        }
+        .category-card.race-section {
+            border-color: rgba(239, 68, 68, 0.25);
+        }
+        .category-card.classic-section {
+            border-color: rgba(168, 85, 247, 0.2);
+        }
+    </style>
+</head>
+<body class="text-white font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Main Body Section -->
+    <main class="flex-grow py-12 px-6">
+        <div class="max-w-5xl mx-auto">
+
+            <!-- Title -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-slate-900/80 border-2 border-amber-500 shadow-2xl mb-4">
+                    <span class="text-3xl font-bold text-amber-500">M</span>
+                </div>
+                <h1 class="text-4xl font-extrabold tracking-wide text-amber-400 drop-shadow-lg">جميع موديلات BMW</h1>
+                <p class="text-slate-300 mt-3 text-sm">كل إصدارات BMW على الإطلاق — السيدان، M، SUV، الكهربائية، الكلاسيكية، وسيارات السباق</p>
+            </div>
+
+            <!-- Global Search -->
+            <div class="mb-8">
+                <input id="globalSearch" type="text" placeholder="ابحث عن أي موديل BMW..." class="section-search w-full px-5 py-3 rounded-xl text-sm" />
+            </div>
+
+            <!-- Stats Counter -->
+            <div id="statsCounter" class="text-center text-slate-400 text-xs mb-8"></div>
+
+            <!-- Categories Container -->
+            <div id="categoriesContainer"></div>
+
+            <!-- Back to Home Link -->
+            <div class="text-center mt-12">
+                <a href="../facing/index.html" class="inline-flex items-center gap-2 text-slate-300 hover:text-amber-500 transition-colors text-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    العودة إلى الصفحة الرئيسية
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Modal Details Popup -->
+    <div id="carModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm hidden p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl relative">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 left-4 text-slate-400 hover:text-white bg-slate-800/80 hover:bg-red-600 p-2 rounded-full transition-colors z-10">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+            
+            <!-- Car Image -->
+            <div class="h-64 w-full overflow-hidden relative bg-slate-950">
+                <img id="modalImage" src="" alt="Car Image" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+            </div>
+
+            <!-- Content -->
+            <div class="p-6 space-y-4">
+                <div>
+                    <h3 id="modalTitle" class="text-2xl font-bold text-amber-400"></h3>
+                    <p id="modalSub" class="text-xs text-slate-400 mt-1"></p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-800">
+                    <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                        <h4 class="text-amber-500 font-semibold text-sm mb-1">الوصف الخارجي (Exterior)</h4>
+                        <p id="modalExterior" class="text-slate-300 text-xs leading-relaxed"></p>
+                    </div>
+                    <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50">
+                        <h4 class="text-amber-500 font-semibold text-sm mb-1">الوصف الداخلي (Interior)</h4>
+                        <p id="modalInterior" class="text-slate-300 text-xs leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="bg-slate-950/90 backdrop-blur-md border-t border-slate-800 py-8 px-6 text-center text-slate-400 text-sm">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 جميع الحقوق محفوظة - تم التصميم والتطوير بواسطة يوسف.</p>
+            <div class="flex gap-6">
+                <span>الهاتف: +20 123 456 7890</span>
+                <span>البريد: info@autoelite.com</span>
+                <span>العنوان: القاهرة، مصر</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // SVG icons
+    const ICONS = {
+        car: '<svg class="model-icon h-5 w-5 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 11l1.5-4.5h11L19 11M4 11h16a1 1 0 011 1v3a1 1 0 01-1 1h-1l-1-2H6l-1 2H4a1 1 0 01-1-1v-3a1 1 0 011-1z" /></svg>',
+        suv: '<svg class="model-icon h-5 w-5 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l2-6 2-2h10l2 2 2 6M5 17h14v2a1 1 0 01-1 1h-2v-1H8v1H6a1 1 0 01-1-1v-2z" /></svg>',
+        roadster: '<svg class="model-icon h-5 w-5 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13l2-3 3-1h8l3 1 2 3v3a1 1 0 01-1 1h-1l-1-1H6l-1 1H4a1 1 0 01-1-1v-3z" /></svg>',
+        electric: '<svg class="model-icon h-5 w-5 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13 3L4 14h7l-1 7 9-11h-7l1-7z" /></svg>',
+        race: '<svg class="model-icon h-5 w-5 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12h2l2-5h10l2 5h2M5 12a2 2 0 100 4 2 2 0 000-4m14 0a2 2 0 100 4 2 2 0 000-4M7 16h10" /></svg>',
+        classic: '<svg class="model-icon h-5 w-5 text-slate-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 14l1-4 2-2h12l2 2 1 4v3a1 1 0 01-1 1h-1v-2H5v2H4a1 1 0 01-1-1v-3z M6 16a1.5 1.5 0 100-3 1.5 1.5 0 000 3m12 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3" /></svg>',
+        mCar: '<svg class="model-icon h-5 w-5 text-amber-600/70 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 11l1.5-4.5h11L19 11M4 11h16a1 1 0 011 1v3a1 1 0 01-1 1h-1l-1-2H6l-1 2H4a1 1 0 01-1-1v-3a1 1 0 011-1z" /></svg>',
+        mSuv: '<svg class="model-icon h-5 w-5 text-amber-600/70 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l2-6 2-2h10l2 2 2 6M5 17h14v2a1 1 0 01-1 1h-2v-1H8v1H6a1 1 0 01-1-1v-2z" /></svg>',
+        trophy: '<svg class="model-icon h-5 w-5 text-red-400/70 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 01-10 0V4z M5 4H3v2a3 3 0 003 3m13-5h2v2a3 3 0 01-3 3" /></svg>',
+        star: '<svg class="model-icon h-5 w-5 text-amber-500/80 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" /></svg>',
+    };
+
+    const CATEGORIES = [
+        {
+            title: "السيدان والكوبيه — Sedans & Coupes",
+            icon: 'car',
+            cardClass: '',
+            models: [
+                { name: "1 Series 3-door Hatchback", code: "E81", years: "2004–2013", img: "https://images.pexels.com/photos/33268786/pexels-photo-33268786.jpeg?auto=compress&cs=tinysrgb&w=800", ext: "تصميم هيدرو-ديناميكي أنيق مع خطوط جانبية حادة وشبك أمامي كلاسيكي.", int: "مقصورة مريحة مع شاشات تحكم ذكية ومقاعد مكسوة بأجود أنواع القماش أو الجلد." },
+                { name: "1 Series 5-door Hatchback", code: "E87", years: "2004–2013" },
+                { name: "1 Series Coupe", code: "E82", years: "2007–2013" },
+                { name: "1 Series Convertible", code: "E88", years: "2008–2013" },
+                { name: "1 Series 5-door (2nd gen)", code: "F20", years: "2011–2019" },
+                { name: "1 Series 3-door (2nd gen)", code: "F21", years: "2012–2019" },
+                { name: "1 Series 5-door (3rd gen)", code: "F40", years: "2019–present" },
+                { name: "1 Series Sedan (China)", code: "F52", years: "2017–present" },
+                { name: "2 Series Coupe", code: "F22", years: "2014–2021" },
+                { name: "2 Series Convertible", code: "F23", years: "2014–2021" },
+                { name: "2 Series Active Tourer", code: "F45", years: "2014–2021" },
+                { name: "2 Series Gran Tourer", code: "F46", years: "2015–2021" },
+                { name: "2 Series Gran Coupe", code: "F44", years: "2020–present" },
+                { name: "2 Series Active Tourer (2nd gen)", code: "U06", years: "2022–present" },
+                { name: "2 Series Coupe (2nd gen)", code: "G42", years: "2021–present" },
+                { name: "2 Series Convertible (2nd gen)", code: "G43", years: "2025–present" },
+                { name: "2 Series Gran Coupe (2nd gen)", code: "U10", years: "2025–present" },
+                { name: "3 Series Sedan (E21)", code: "E21", years: "1975–1983" },
+                { name: "3 Series Sedan (E30)", code: "E30", years: "1982–1994" },
+                { name: "3 Series Sedan (E36)", code: "E36", years: "1990–2000" },
+                { name: "3 Series Sedan (E46)", code: "E46", years: "1998–2005" },
+                { name: "3 Series Sedan (E90)", code: "E90", years: "2005–2013" },
+                { name: "3 Series Touring (E91)", code: "E91", years: "2005–2012" },
+                { name: "3 Series Coupe (E92)", code: "E92", years: "2006–2013" },
+                { name: "3 Series Convertible (E93)", code: "E93", years: "2007–2013" },
+                { name: "3 Series Sedan (F30)", code: "F30", years: "2012–2019" },
+                { name: "3 Series Touring (F31)", code: "F31", years: "2012–2019" },
+                { name: "3 Series GT (F34)", code: "F34", years: "2013–2020" },
+                { name: "3 Series Sedan LWB China (F35)", code: "F35", years: "2012–2019" },
+                { name: "3 Series Sedan (G20)", code: "G20", years: "2019–present" },
+                { name: "3 Series Touring (G21)", code: "G21", years: "2019–present" },
+                { name: "3 Series Sedan LWB China (G28)", code: "G28", years: "2019–present" },
+                { name: "4 Series Coupe (F32)", code: "F32", years: "2013–2020" },
+                { name: "4 Series Convertible (F33)", code: "F33", years: "2013–2020" },
+                { name: "4 Series Gran Coupe (F36)", code: "F36", years: "2014–2021" },
+                { name: "4 Series Coupe (G22)", code: "G22", years: "2020–present" },
+                { name: "4 Series Convertible (G23)", code: "G23", years: "2021–present" },
+                { name: "4 Series Gran Coupe (G26)", code: "G26", years: "2021–present" },
+                { name: "5 Series Sedan (E12)", code: "E12", years: "1972–1981" },
+                { name: "5 Series Sedan (E28)", code: "E28", years: "1981–1988" },
+                { name: "5 Series Sedan (E34)", code: "E34", years: "1988–1996" },
+                { name: "5 Series Sedan (E39)", code: "E39", years: "1995–2003" },
+                { name: "5 Series Touring (E39)", code: "E39/2", years: "1997–2004" },
+                { name: "5 Series Sedan (E60)", code: "E60", years: "2003–2010" },
+                { name: "5 Series Touring (E61)", code: "E61", years: "2004–2010" },
+                { name: "5 Series GT (F07)", code: "F07", years: "2009–2017" },
+                { name: "5 Series Sedan (F10)", code: "F10", years: "2010–2017" },
+                { name: "5 Series Touring (F11)", code: "F11", years: "2010–2017" },
+                { name: "5 Series Sedan LWB China (F18)", code: "F18", years: "2010–2018" },
+                { name: "5 Series Sedan (G30)", code: "G30", years: "2017–2024" },
+                { name: "5 Series Touring (G31)", code: "G31", years: "2017–2024" },
+                { name: "5 Series Sedan LWB China (G38)", code: "G38", years: "2017–2024" },
+                { name: "5 Series Sedan (G60)", code: "G60", years: "2024–present" },
+                { name: "5 Series Touring (G61)", code: "G61", years: "2024–present" },
+                { name: "6 Series Coupe (E24)", code: "E24", years: "1976–1989" },
+                { name: "6 Series Coupe (E63)", code: "E63", years: "2003–2010" },
+                { name: "6 Series Convertible (E64)", code: "E64", years: "2004–2010" },
+                { name: "6 Series Gran Coupe (F06)", code: "F06", years: "2012–2018" },
+                { name: "6 Series Convertible (F12)", code: "F12", years: "2012–2018" },
+                { name: "6 Series Coupe (F13)", code: "F13", years: "2012–2018" },
+                { name: "6 Series GT (G32)", code: "G32", years: "2017–present" },
+                { name: "7 Series Sedan (E23)", code: "E23", years: "1977–1986" },
+                { name: "7 Series Sedan (E32)", code: "E32", years: "1986–1994" },
+                { name: "7 Series Sedan (E38)", code: "E38", years: "1994–2001" },
+                { name: "7 Series Sedan (E65/E66)", code: "E65/E66", years: "2001–2008" },
+                { name: "7 Series Hydrogen (E68)", code: "E68", years: "2005–2007" },
+                { name: "7 Series Sedan (F01/F02)", code: "F01/F02", years: "2008–2015" },
+                { name: "7 Series Protection (F03)", code: "F03", years: "2009–2015" },
+                { name: "7 Series ActiveHybrid (F04)", code: "F04", years: "2010–2012" },
+                { name: "7 Series Sedan (G11/G12)", code: "G11/G12", years: "2015–2022" },
+                { name: "7 Series Sedan (G70)", code: "G70", years: "2022–present" },
+                { name: "7 Series Protection (G77)", code: "G77", years: "2023–present" },
+                { name: "8 Series Coupe (E31)", code: "E31", years: "1990–1999" },
+                { name: "8 Series Convertible (G14)", code: "G14", years: "2019–present" },
+                { name: "8 Series Coupe (G15)", code: "G15", years: "2019–present" },
+                { name: "8 Series Gran Coupe (G16)", code: "G16", years: "2020–present" },
+            ]
+        },
+        {
+            title: "فئة M الرياضية — M Sport Models",
+            icon: 'mCar',
+            cardClass: 'm-section',
+            models: [
+                { name: "M1 (Mid-engine Supercar)", code: "E26", years: "1978–1981" },
+                { name: "1M Coupe", code: "E81", years: "2011" },
+                { name: "M2 (1st gen)", code: "F87", years: "2016–2021" },
+                { name: "M2 (2nd gen)", code: "G87", years: "2023–present" },
+                { name: "M3 (E30)", code: "E30 M3", years: "1986–1991" },
+                { name: "M3 (E36)", code: "E36 M3", years: "1992–1999" },
+                { name: "M3 (E46)", code: "E46 M3", years: "2000–2006" },
+                { name: "M3 (E90/E92/E93)", code: "E9x M3", years: "2007–2013" },
+                { name: "M3 (F80)", code: "F80", years: "2014–2018" },
+                { name: "M3 (G80)", code: "G80", years: "2021–present" },
+                { name: "M3 Touring (G81)", code: "G81", years: "2022–present" },
+                { name: "M4 (F82 Coupe)", code: "F82", years: "2014–2020" },
+                { name: "M4 (F83 Convertible)", code: "F83", years: "2014–2020" },
+                { name: "M4 (G82 Coupe)", code: "G82", years: "2021–present" },
+                { name: "M4 (G83 Convertible)", code: "G83", years: "2021–present" },
+                { name: "M4 (G26 Gran Coupe)", code: "G26 M4", years: "2022–present" },
+                { name: "M5 (E28)", code: "E28 M5", years: "1985–1988" },
+                { name: "M5 (E34)", code: "E34 M5", years: "1988–1995" },
+                { name: "M5 (E39)", code: "E39 M5", years: "1998–2003" },
+                { name: "M5 (E60)", code: "E60 M5", years: "2005–2010" },
+                { name: "M5 Touring (E61)", code: "E61 M5", years: "2007–2010" },
+                { name: "M5 (F10)", code: "F10 M5", years: "2011–2016" },
+                { name: "M5 (F90)", code: "F90", years: "2018–2024" },
+                { name: "M5 Touring (F91)", code: "F91", years: "2022–2024" },
+                { name: "M5 (G90)", code: "G90", years: "2024–present" },
+                { name: "M5 Touring (G99)", code: "G99", years: "2024–present" },
+                { name: "M6 (E24)", code: "E24 M6", years: "1983–1989" },
+                { name: "M6 (E63 Coupe)", code: "E63 M6", years: "2005–2010" },
+                { name: "M6 (E64 Convertible)", code: "E64 M6", years: "2006–2010" },
+                { name: "M6 (F06 Gran Coupe)", code: "F06 M6", years: "2012–2018" },
+                { name: "M6 (F12 Convertible)", code: "F12 M6", years: "2012–2018" },
+                { name: "M6 (F13 Coupe)", code: "F13 M6", years: "2012–2018" },
+                { name: "M8 Competition Coupe (G15)", code: "G15 M8", years: "2019–present" },
+                { name: "M8 Competition Convertible (G14)", code: "G14 M8", years: "2019–present" },
+                { name: "M8 Competition Gran Coupe (G16)", code: "G16 M8", years: "2020–present" },
+            ]
+        },
+        {
+            title: "إصدارات M الخاصة — M Special Editions",
+            icon: 'star',
+            cardClass: 'm-section',
+            models: [
+                { name: "M3 Sport Evolution (E30)", code: "E30 Evo III", years: "1990 · 600 units" },
+                { name: "M3 Evolution II (E30)", code: "E30 Evo II", years: "1988" },
+                { name: "M3 Evolution I (E30)", code: "E30 Evo I", years: "1987" },
+                { name: "M3 CSL (E46)", code: "E46 CSL", years: "2003 · 1,383 units" },
+                { name: "M3 GTR (E46 Street)", code: "E46 GTR", years: "2001 · 10 units" },
+                { name: "M3 GTR V8 (E46 Race)", code: "E46 GTR R", years: "2001 · ALMS" },
+                { name: "M3 CRT (E90)", code: "E90 CRT", years: "2011 · 67 units" },
+                { name: "M3 30 Jahre Limited (F80)", code: "F80 30J", years: "2016 · 150 units" },
+                { name: "M4 GTS (F82)", code: "F82 GTS", years: "2016 · 700 units" },
+                { name: "M4 CS (F82)", code: "F82 CS", years: "2017" },
+                { name: "M4 Edition M4 (F82)", code: "F82 EM4", years: "2016 · 200 units" },
+                { name: "M4 CSL (G82)", code: "G82 CSL", years: "2022 · 1,000 units" },
+                { name: "M4 CS (G82)", code: "G82 CS", years: "2024–present" },
+                { name: "M2 CS (F87)", code: "F87 CS", years: "2020 · 2,200 units" },
+                { name: "M5 30 Jahre M5 (F90)", code: "F90 30J", years: "2019 · 300 units" },
+                { name: "M5 CS (F90)", code: "F90 CS", years: "2022 · 1,000 units" },
+                { name: "M5 Competition (F90)", code: "F90 Comp", years: "2018–2024" },
+                { name: "M8 Competition (G14/G15/G16)", code: "G1x Comp", years: "2020–present" },
+                { name: "M8 Gran Coupe First Edition", code: "G16 FE", years: "2019 · 8 units" },
+                { name: "3.0 CSL (New)", code: "2023 CSL", years: "2023 · 50 units" },
+                { name: "3.0 CSL Hommage (Concept)", code: "Hommage", years: "2015 · Concept" },
+                { name: "XM Label Red", code: "G09 Red", years: "2024 · 500 units" },
+                { name: "XM Label Blue", code: "G09 Blue", years: "2023 · 500 units" },
+                { name: "M4 Competition Sport (G82)", code: "G82 Comp", years: "2022–present" },
+                { name: "M3 Competition (G80/G81)", code: "G80 Comp", years: "2021–present" },
+                { name: "M2 Performance Edition", code: "G87 PE", years: "2024" },
+                { name: "M5 Edition 35 Jahre", code: "F90 35J", years: "2019 · 350 units" },
+                { name: "M6 Competition Package", code: "F1x Comp", years: "2014–2018" },
+                { name: "M4 DTM Champion Edition", code: "F82 DTM", years: "2014 · 23 units" },
+                { name: "M3 DTM Champion Edition", code: "F80 DTM", years: "2014 · 23 units" },
+                { name: "M5 Edition 30 Jahre (E39)", code: "E39 30J", years: "2004 · 300 units" },
+                { name: "1M Coupe Frozen Edition", code: "E81 FE", years: "2011" },
+                { name: "M2 M Performance Parts", code: "F87 MPP", years: "2019" },
+            ]
+        },
+        {
+            title: "دفع رباعي — X Models (SUVs & SAVs)",
+            icon: 'suv',
+            cardClass: '',
+            models: [
+                { name: "X1 (1st gen)", code: "E84", years: "2009–2015" },
+                { name: "X1 (2nd gen)", code: "F48", years: "2015–2022" },
+                { name: "X1 LWB China (2nd gen)", code: "F49", years: "2016–2022" },
+                { name: "X1 (3rd gen)", code: "U11", years: "2022–present" },
+                { name: "X1 LWB China (3rd gen)", code: "U12", years: "2023–present" },
+                { name: "X1 M35i", code: "U11 M35i", years: "2023–present" },
+                { name: "X2 (1st gen)", code: "F39", years: "2018–2023" },
+                { name: "X2 (2nd gen)", code: "U10", years: "2024–present" },
+                { name: "X2 M35i", code: "U10 M35i", years: "2024–present" },
+                { name: "X3 (1st gen)", code: "E83", years: "2003–2010" },
+                { name: "X3 (2nd gen)", code: "F25", years: "2010–2017" },
+                { name: "X3 (3rd gen)", code: "G01", years: "2017–2024" },
+                { name: "X3 (4th gen)", code: "G45", years: "2024–present" },
+                { name: "X3 M (F97)", code: "F97", years: "2020–2024" },
+                { name: "X3 M Competition (F97)", code: "F97 Comp", years: "2020–2024" },
+                { name: "X4 (1st gen)", code: "F26", years: "2014–2022" },
+                { name: "X4 (2nd gen)", code: "G02", years: "2018–2024" },
+                { name: "X4 M (F98)", code: "F98", years: "2020–2024" },
+                { name: "X4 M Competition (F98)", code: "F98 Comp", years: "2020–2024" },
+                { name: "X5 (1st gen)", code: "E53", years: "1999–2006" },
+                { name: "X5 (2nd gen)", code: "E70", years: "2006–2013" },
+                { name: "X5 M (E70)", code: "E70 M", years: "2009–2013" },
+                { name: "X5 (3rd gen)", code: "F15", years: "2013–2018" },
+                { name: "X5 M (F85)", code: "F85", years: "2015–2018" },
+                { name: "X5 (4th gen)", code: "G05", years: "2018–present" },
+                { name: "X5 M (F95)", code: "F95", years: "2020–present" },
+                { name: "X5 M Competition (F95)", code: "F95 Comp", years: "2020–present" },
+                { name: "X5 xDrive45e PHEV", code: "G05 PHEV", years: "2020–present" },
+                { name: "X5 Protection VR6", code: "G05 VR6", years: "2022–present" },
+                { name: "X6 (1st gen)", code: "E71", years: "2008–2014" },
+                { name: "X6 ActiveHybrid (E72)", code: "E72", years: "2010–2015" },
+                { name: "X6 M (E71)", code: "E71 M", years: "2009–2014" },
+                { name: "X6 (2nd gen)", code: "F16", years: "2014–2019" },
+                { name: "X6 M (F86)", code: "F86", years: "2015–2019" },
+                { name: "X6 (3rd gen)", code: "G06", years: "2020–present" },
+                { name: "X6 M (F96)", code: "F96", years: "2020–present" },
+                { name: "X6 M Competition (F96)", code: "F96 Comp", years: "2020–present" },
+                { name: "X7 (G07)", code: "G07", years: "2019–present" },
+                { name: "X7 Individual", code: "G07 Ind", years: "2023–present" },
+                { name: "XM (G09)", code: "G09", years: "2023–present" },
+                { name: "XM Label Red", code: "G09 Red", years: "2024 · 500 units" },
+                { name: "XM Label Blue", code: "G09 Blue", years: "2023 · 500 units" },
+                { name: "X5 Le Mans (V12 Concept)", code: "E53 LM", years: "2000 · Concept" },
+            ]
+        },
+        {
+            title: "سيارات مكشوفة — Roadsters & Convertibles",
+            icon: 'roadster',
+            cardClass: '',
+            models: [
+                { name: "Z1 Roadster", code: "Z1", years: "1989–1991 · 8,000 units" },
+                { name: "Z3 Roadster", code: "E36/7", years: "1995–2002" },
+                { name: "Z3 Coupe", code: "E36/8", years: "1998–2002" },
+                { name: "Z3 M Roadster", code: "E36/7 M", years: "1997–2002" },
+                { name: "Z3 M Coupe ('Clown Shoe')", code: "E36/8 M", years: "1998–2002" },
+                { name: "Z4 Roadster (E85)", code: "E85", years: "2002–2008" },
+                { name: "Z4 Coupe (E86)", code: "E86", years: "2006–2008" },
+                { name: "Z4 M Roadster (E85)", code: "E85 M", years: "2006–2008" },
+                { name: "Z4 M Coupe (E86)", code: "E86 M", years: "2006–2008" },
+                { name: "Z4 sDrive35is", code: "E85 35is", years: "2010–2012" },
+                { name: "Z4 Roadster (E89)", code: "E89", years: "2009–2016" },
+                { name: "Z4 Roadster (G29)", code: "G29", years: "2019–present" },
+                { name: "Z4 M40i", code: "G29 M40i", years: "2019–present" },
+                { name: "Z4 sDrive20i", code: "G29 20i", years: "2019–present" },
+                { name: "Z4 HandRacer Edition", code: "G29 HR", years: "2023 · 25 units" },
+                { name: "Z8 Roadster", code: "E52", years: "1999–2003 · 5,703 units" },
+                { name: "Z8 Alpina Roadster", code: "E52 Alpina", years: "2002–2003 · 555 units" },
+                { name: "i8 Roadster", code: "I15", years: "2018–2020" },
+                { name: "8 Series Convertible (E31)", code: "E31 Conv", years: "1991 · Prototype" },
+                { name: "3 Series Convertible (E30)", code: "E30 Conv", years: "1985–1993" },
+                { name: "3 Series Convertible (E36)", code: "E36 Conv", years: "1994–2000" },
+                { name: "3 Series Convertible (E46)", code: "E46 Conv", years: "2000–2007" },
+                { name: "3 Series Convertible (E93)", code: "E93", years: "2007–2013" },
+                { name: "4 Series Convertible (F33)", code: "F33", years: "2013–2020" },
+                { name: "4 Series Convertible (G23)", code: "G23", years: "2021–present" },
+                { name: "6 Series Convertible (E64)", code: "E64", years: "2004–2010" },
+                { name: "6 Series Convertible (F12)", code: "F12", years: "2012–2018" },
+                { name: "8 Series Convertible (G14)", code: "G14", years: "2019–present" },
+            ]
+        },
+        {
+            title: "كهربائية وهجينة — i Models (Electric & Hybrid)",
+            icon: 'electric',
+            cardClass: 'electric-section',
+            models: [
+                { name: "i3 (BEV)", code: "I01 BEV", years: "2013–2022" },
+                { name: "i3 (REx Range Extender)", code: "I01 REx", years: "2013–2022" },
+                { name: "i3s", code: "I01s", years: "2017–2022" },
+                { name: "i3s Home Edition", code: "I01s HE", years: "2021 · 10 units" },
+                { name: "i8 Coupe (Plug-in Hybrid)", code: "I12", years: "2014–2020" },
+                { name: "i8 Roadster", code: "I15", years: "2018–2020" },
+                { name: "i8 Protonic Red Edition", code: "I12 PR", years: "2016 · 100 units" },
+                { name: "i8 Ultimate Sophisto Edition", code: "I12 US", years: "2020 · 18 units" },
+                { name: "i4 eDrive35", code: "G35", years: "2022–present" },
+                { name: "i4 eDrive40", code: "G40", years: "2021–present" },
+                { name: "i4 M50", code: "G50", years: "2021–present" },
+                { name: "i4 xDrive40", code: "G40 xD", years: "2024–present" },
+                { name: "i5 eDrive40", code: "G60 e40", years: "2023–present" },
+                { name: "i5 xDrive40", code: "G60 x40", years: "2024–present" },
+                { name: "i5 M60 xDrive", code: "G60 M60", years: "2023–present" },
+                { name: "i7 eDrive50", code: "G70 e50", years: "2022–present" },
+                { name: "i7 xDrive60", code: "G70 x60", years: "2023–present" },
+                { name: "i7 M70 xDrive", code: "G70 M70", years: "2023–present" },
+                { name: "i7 Protection", code: "G77 i7", years: "2023–present" },
+                { name: "iX xDrive40", code: "U05 x40", years: "2022–present" },
+                { name: "iX xDrive45", code: "U05 x45", years: "2024–present" },
+                { name: "iX xDrive50", code: "U05 x50", years: "2021–present" },
+                { name: "iX M60 xDrive", code: "U05 M60", years: "2022–present" },
+                { name: "iX1 eDrive20", code: "U11 e20", years: "2023–present" },
+                { name: "iX1 xDrive30", code: "U11 x30", years: "2022–present" },
+                { name: "iX3 eDrive30", code: "G01 e30", years: "2020–present" },
+                { name: "iX3 eDrive30 (China)", code: "G01 e30C", years: "2020–present" },
+                { name: "iX5 Hydrogen (Pilot)", code: "G05 H2", years: "2023 · Pilot fleet" },
+                { name: "530e Plug-in Hybrid", code: "G30 530e", years: "2017–present" },
+                { name: "545e xDrive PHEV", code: "G30 545e", years: "2020–present" },
+                { name: "745e PHEV", code: "G11 745e", years: "2019–2022" },
+                { name: "750e xDrive PHEV", code: "G70 750e", years: "2023–present" },
+                { name: "X5 xDrive50e PHEV", code: "G05 50e", years: "2023–present" },
+                { name: "XM Hybrid M", code: "G09 Hybrid", years: "2023–present" },
+                { name: "320e PHEV", code: "G20 320e", years: "2024–present" },
+                { name: "330e PHEV", code: "G20 330e", years: "2019–present" },
+                { name: "225e PHEV Active Tourer", code: "U06 225e", years: "2022–present" },
+                { name: "230e PHEV Gran Coupe", code: "F44 230e", years: "2024–present" },
+            ]
+        },
+        {
+            title: "كلاسيكية وتاريخية — Classic & Historic Models",
+            icon: 'classic',
+            cardClass: 'classic-section',
+            models: [
+                { name: "Isetta 250", code: "Isetta 250", years: "1955–1962" },
+                { name: "Isetta 300", code: "Isetta 300", years: "1956–1962" },
+                { name: "600 Limousine", code: "600", years: "1957–1959" },
+                { name: "700 Coupe & Sedan", code: "700", years: "1959–1965" },
+                { name: "501 'Baroque Angel'", code: "501", years: "1952–1958" },
+                { name: "502 V8 'Baroque Angel'", code: "502", years: "1954–1964" },
+                { name: "503 Coupe & Convertible", code: "503", years: "1956–1959" },
+                { name: "507 Roadster", code: "507", years: "1956–1959 · 252 units" },
+                { name: "3200 CS (Bertone)", code: "3200 CS", years: "1962–1965" },
+                { name: "2000 CS", code: "2000 CS", years: "1965–1969" },
+                { name: "2800 CS", code: "E9 2800", years: "1969–1971" },
+                { name: "3.0 CS", code: "E9 3.0CS", years: "1971–1975" },
+                { name: "3.0 CSi", code: "E9 3.0CSi", years: "1971–1975" },
+                { name: "3.0 CSL 'Batmobile'", code: "E9 CSL", years: "1972–1975 · ETCC" },
+                { name: "1500 (Neue Klasse)", code: "1500", years: "1962–1966" },
+                { name: "1600 (Neue Klasse)", code: "1600", years: "1964–1971" },
+                { name: "1800 (Neue Klasse)", code: "1800", years: "1963–1972" },
+                { name: "2000 (Neue Klasse)", code: "2000", years: "1966–1972" },
+                { name: "2000C/CA", code: "2000C", years: "1965–1969" },
+                { name: "2002 (Standard)", code: "2002", years: "1968–1976" },
+                { name: "2002 ti", code: "2002 ti", years: "1968–1971" },
+                { name: "2002 tii", code: "2002 tii", years: "1971–1975" },
+                { name: "2002 Turbo", code: "2002 Turbo", years: "1973–1975 · First Euro Turbo" },
+                { name: "2002 Touring", code: "2002 Touring", years: "1971–1974" },
+                { name: "2500 Sedan", code: "E3 2500", years: "1968–1977" },
+                { name: "2800 Sedan", code: "E3 2800", years: "1968–1977" },
+                { name: "3.0 Sedan (E3)", code: "E3 3.0", years: "1971–1977" },
+                { name: "3.3 Sedan (E3)", code: "E3 3.3", years: "1973–1977" },
+                { name: "850CSi (E31)", code: "E31 CSi", years: "1992–1996" },
+                { name: "850Ci (E31)", code: "E31 Ci", years: "1990–1999" },
+                { name: "840Ci (E31)", code: "E31 840", years: "1993–1999" },
+                { name: "E28 M5", code: "E28 M5", years: "1985–1988 · First M5" },
+                { name: "E34 M5", code: "E34 M5", years: "1989–1995" },
+                { name: "E34 M5 Touring", code: "E34 M5T", years: "1992–1995 · 891 units" },
+                { name: "E39 M5", code: "E39 M5", years: "1998–2003 · V8" },
+                { name: "E60 M5", code: "E60 M5", years: "2005–2010 · V10" },
+                { name: "E61 M5 Touring", code: "E61 M5", years: "2007–2010" },
+                { name: "E30 M3 Evo I", code: "E30 Evo I", years: "1987" },
+                { name: "E30 M3 Evo II", code: "E30 Evo II", years: "1988" },
+                { name: "E30 M3 Sport Evo", code: "E30 Evo III", years: "1989–1991" },
+                { name: "E30 M3 Convertible", code: "E30 Conv", years: "1988 · 786 units" },
+                { name: "M1 Procar", code: "E26 Procar", years: "1979–1980 · Race series" },
+                { name: "327 Coupe & Convertible", code: "327", years: "1937–1955" },
+                { name: "328 Roadster", code: "328", years: "1936–1940 · Pre-war icon" },
+                { name: "326 Sedan", code: "326", years: "1936–1941" },
+                { name: "321 Sedan", code: "321", years: "1938–1941" },
+                { name: "Dixi 3/15", code: "Dixi", years: "1928–1932 · First BMW car" },
+            ]
+        },
+        {
+            title: "سيارات السباق — Competition & Race Cars",
+            icon: 'trophy',
+            cardClass: 'race-section',
+            models: [
+                { name: "M3 GTR V8 (ALMS)", code: "E46 GTR R", years: "2001 · ALMS GT" },
+                { name: "M3 GT2 (Le Mans / ALMS)", code: "E92 GT2", years: "2009–2012 · GT2" },
+                { name: "M3 GT (ALMS GT)", code: "E92 GT", years: "2009–2012" },
+                { name: "M4 GT3", code: "G82 GT3", years: "2021–present · FIA GT3" },
+                { name: "M4 GT4 (F82)", code: "F82 GT4", years: "2018–2022" },
+                { name: "M4 GT4 M (G82)", code: "G82 GT4", years: "2023–present" },
+                { name: "M4 GT4 Evo", code: "F82 GT4E", years: "2020–2022" },
+                { name: "M6 GT3", code: "F06 GT3", years: "2016–2022 · FIA GT3" },
+                { name: "M8 GTE (Le Mans / WEC)", code: "G15 GTE", years: "2018–2022 · WEC GTE" },
+                { name: "M Hybrid V8 (LMDh)", code: "LMDh", years: "2023–present · IMSA" },
+                { name: "M2 CS Racing", code: "F87 CSR", years: "2020–present · Cup car" },
+                { name: "M4 GTD", code: "G82 GTD", years: "2023–present · IMSA GTD" },
+                { name: "3.0 CSL 'Batmobile' (ETCC)", code: "E9 CSL R", years: "1973–1979 · ETCC" },
+                { name: "2002 Turbo Race", code: "2002 TR", years: "1973 · DRM" },
+                { name: "M1 Procar", code: "E26 Procar", years: "1979–1980" },
+                { name: "M3 DTM (E92)", code: "E92 DTM", years: "2012–2018" },
+                { name: "M3 DTM (E90)", code: "E90 DTM", years: "2012–2013" },
+                { name: "M4 DTM", code: "F82 DTM", years: "2014–2021" },
+                { name: "M3 E30 DTM/ITC", code: "E30 DTM", years: "1987–1996" },
+                { name: "X3 CC (Cross Country Rally)", code: "X3 CC", years: "2008–2011 · Dakar" },
+                { name: "X5 Le Mans (V12 Concept)", code: "E53 LM", years: "2000 · Nürburgring" },
+                { name: "3.0 CSL Hommage R (Concept)", code: "Hommage R", years: "2015 · Concept" },
+                { name: "M3 E46 WTCC", code: "E46 WTCC", years: "2004–2005" },
+                { name: "320si WTCC", code: "E90 WTCC", years: "2005–2010" },
+                { name: "M6 GT3 M Competition", code: "F06 GT3C", years: "2020–2022" },
+                { name: "BMW M Team RLL LMDh", code: "LMDh RLL", years: "2023–present" },
+                { name: "BMW M Team WRT GT3", code: "G82 WRT", years: "2023–present" },
+                { name: "M4 GT3 M Team RMG", code: "G82 RMG", years: "2022–present" },
+                { name: "Z4 GT3 (Customer Racing)", code: "E89 GT3", years: "2010–2017" },
+                { name: "Z4 GTLM (ALMS)", code: "E89 GTLM", years: "2013–2015" },
+            ]
+        },
+        {
+            title: "إصدارات محدودة ومفاهيمية — Limited & Concept Editions",
+            icon: 'star',
+            cardClass: 'm-section',
+            models: [
+                { name: "3.0 CSL (New 2023)", code: "2023 CSL", years: "2023 · 50 units" },
+                { name: "3.0 CSL Hommage Concept", code: "Hommage", years: "2015 · Concept" },
+                { name: "3.0 CSL Hommage R Concept", code: "Hommage R", years: "2015 · Concept" },
+                { name: "M8 Gran Coupe First Edition", code: "G16 FE", years: "2019 · 8 units" },
+                { name: "XM Label Red", code: "G09 Red", years: "2024 · 500 units" },
+                { name: "XM Label Blue", code: "G09 Blue", years: "2023 · 500 units" },
+                { name: "i8 Protonic Red Edition", code: "I12 PR", years: "2016 · 100 units" },
+                { name: "i8 Ultimate Sophisto Edition", code: "I12 US", years: "2020 · 18 units" },
+                { name: "i3s Home Edition", code: "I01s HE", years: "2021 · 10 units" },
+                { name: "7 Series The 8 Individual", code: "G70 T8", years: "2024 · 8 units" },
+                { name: "X7 Individual Excellence", code: "G07 IE", years: "2023" },
+                { name: "M5 30 Jahre M5 (F90)", code: "F90 30J", years: "2019 · 300 units" },
+                { name: "M5 35 Jahre Edition", code: "F90 35J", years: "2019 · 350 units" },
+                { name: "M3 30 Years Limited (F80)", code: "F80 30J", years: "2016 · 150 units" },
+                { name: "M4 GTS (F82)", code: "F82 GTS", years: "2016 · 700 units" },
+                { name: "M4 CSL (G82)", code: "G82 CSL", years: "2022 · 1,000 units" },
+                { name: "M2 CS (F87)", code: "F87 CS", years: "2020 · 2,200 units" },
+                { name: "M5 CS (F90)", code: "F90 CS", years: "2022 · 1,000 units" },
+                { name: "M3 CRT (E90)", code: "E90 CRT", years: "2011 · 67 units" },
+                { name: "M3 CSL (E46)", code: "E46 CSL", years: "2003 · 1,383 units" },
+                { name: "1M Coupe (E81)", code: "E81 1M", years: "2011 · 6,309 units" },
+                { name: "Z4 HandRacer Edition", code: "G29 HR", years: "2023 · 25 units" },
+                { name: "Z8 Alpina Roadster", code: "E52 Alpina", years: "2002 · 555 units" },
+                { name: "M4 DTM Champion Edition", code: "F82 DTM", years: "2014 · 23 units" },
+                { name: "M3 DTM Champion Edition", code: "F80 DTM", years: "2014 · 23 units" },
+                { name: "Vision Next 100 Concept", code: "VNC 100", years: "2016 · Concept" },
+                { name: "Vision M Next Concept", code: "VMN", years: "2019 · Concept" },
+                { name: "i Vision Circular Concept", code: "iVC", years: "2021 · Concept" },
+                { name: "i Vision Dee Concept", code: "iVD", years: "2023 · Concept" },
+                { name: "Vision Neue Klasse Concept", code: "VNK", years: "2023 · Concept" },
+                { name: "Vision Neue Klasse X Concept", code: "VNK X", years: "2024 · Concept" },
+                { name: "X5 Le Mans V12 Concept", code: "E53 LM", years: "2000 · Concept" },
+                { name: "Gina Light Visionary Model", code: "GINA", years: "2008 · Concept" },
+                { name: "Turbo Concept (E25)", code: "E25 Turbo", years: "1972 · Concept" },
+                { name: "H2R Hydrogen Speed Record", code: "H2R", years: "2004 · 9 records" },
+                { name: "M1 Hommage Concept", code: "M1 Hom", years: "2008 · Concept" },
+                { name: "Z9 Concept", code: "Z9", years: "1999 · Concept" },
+                { name: "CS1 Concept", code: "CS1", years: "2002 · Concept" },
+                { name: "X Coupe Concept", code: "X Coupe", years: "2001 · Concept" },
+                { name: "Series 7 Individual", code: "G70 Ind", years: "2023–present" },
+                { name: "5 Series Individual", code: "G60 Ind", years: "2024–present" },
+                { name: "M760Le xDrive PHEV", code: "G70 760Le", years: "2023–present" },
+            ]
+        },
+    ];
+
+    const container = document.getElementById('categoriesContainer');
+    const searchInput = document.getElementById('globalSearch');
+    const statsCounter = document.getElementById('statsCounter');
+
+    function renderCategories(filter = '') {
+        container.innerHTML = '';
+        let totalShown = 0;
+
+        CATEGORIES.forEach((cat) => {
+            const filtered = filter
+                ? cat.models.filter(m =>
+                    m.name.toLowerCase().includes(filter.toLowerCase()) ||
+                    m.code.toLowerCase().includes(filter.toLowerCase()) ||
+                    m.years.toLowerCase().includes(filter.toLowerCase())
+                )
+                : cat.models;
+
+            if (filtered.length === 0) return;
+
+            totalShown += filtered.length;
+
+            const section = document.createElement('div');
+            section.className = 'mb-8';
+
+            const header = document.createElement('h2');
+            header.className = 'text-lg font-bold text-amber-500 mb-3 border-r-4 border-amber-500 pr-3';
+            header.textContent = cat.title + ` (${filtered.length})`;
+            section.appendChild(header);
+
+            const card = document.createElement('div');
+            card.className = `category-card bg-slate-900/70 backdrop-blur-md border border-slate-800 rounded-xl overflow-hidden shadow-2xl ${cat.cardClass}`;
+
+            filtered.forEach((model, mIdx) => {
+                const row = document.createElement('div');
+                row.className = 'model-row flex items-center gap-3 px-4 py-2.5 cursor-pointer';
+                if (mIdx < filtered.length - 1) {
+                    row.classList.add('border-b', 'border-slate-800/60');
+                }
+                row.innerHTML = `
+                    ${ICONS[cat.icon]}
+                    <span class="model-name text-sm text-slate-200 flex-1">${model.name}</span>
+                    <span class="text-xs text-slate-500 shrink-0">${model.code}</span>
+                    <span class="text-xs text-slate-600 shrink-0 hidden sm:inline">· ${model.years}</span>
+                `;
+
+                row.addEventListener('click', () => {
+                    openModal(model);
+                });
+
+                card.appendChild(row);
+            });
+
+            section.appendChild(card);
+            container.appendChild(section);
+        });
+
+        statsCounter.textContent = `إجمالي الموديلات المعروضة: ${totalShown} موديل`;
+    }
+
+    function openModal(model) {
+        document.getElementById('modalTitle').textContent = model.name;
+        document.getElementById('modalSub').textContent = `الكود: ${model.code} | سنوات الإنتاج: ${model.years}`;
+        document.getElementById('modalImage').src = model.img || 'https://images.pexels.com/photos/33268786/pexels-photo-33268786.jpeg?auto=compress&cs=tinysrgb&w=800';
+        document.getElementById('modalExterior').textContent = model.ext || 'تصميم خارجي انسيابي يعكس هوية BMW الرياضية العريقة مع تفاصيل دقيقة.';
+        document.getElementById('modalInterior').textContent = model.int || 'مقصورة داخلية فخمة ومريحة ومجهزة بأحدث التجهيزات والتقنيات.';
+        
+        document.getElementById('carModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+        document.getElementById('carModal').classList.add('hidden');
+    }
+
+    document.getElementById('carModal').addEventListener('click', (e) => {
+        if (e.target.id === 'carModal') {
+            closeModal();
+        }
+    });
+
+    renderCategories();
+
+    searchInput.addEventListener('input', (e) => {
+        renderCategories(e.target.value);
+    });
+    </script>
+
+</body>
+</html>
